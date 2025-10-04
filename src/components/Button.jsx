@@ -1,9 +1,15 @@
 
 
-const Button = ({ label, iconURL}) => {
+const Button = ({ label, iconURL, backgroundColor, borderColor, textColor}) => {
   return (
-    <button className="flex items-center justify-center gap-2 py-4 px-7 border
-    rounded-full bg-coral-red border-coral-red text-white leading-none text-lg font-montserrat">
+    <button className={`flex items-center justify-center gap-2 py-4 px-7 border
+    rounded-full text-lg leading-none font-montserrat
+
+    ${backgroundColor ? `${backgroundColor} ${borderColor} ${textColor}` :
+    ` bg-coral-red  text-white`}
+
+    
+    `}>
       {label}
       {
         iconURL && <img
